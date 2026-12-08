@@ -1,6 +1,6 @@
 {
-  "geode": "4.0.0",
-  "gd": { "win": "2.2074", "android": "2.2074", "mac": "2.2074", "ios": "2.2074" },
+  "geode": "6.1.0",
+  "gd": { "win": "*", "android": "*", "mac": "*", "ios": "*" },
   "id": "user.ultraperf",
   "name": "UltraPerf",
   "version": "v1.0.0",
