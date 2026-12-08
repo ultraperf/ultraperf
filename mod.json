@@ -1,0 +1,17 @@
+{
+  "geode": "4.0.0",
+  "gd": { "win": "2.2074", "android": "2.2074", "mac": "2.2074", "ios": "2.2074" },
+  "id": "user.ultraperf",
+  "name": "UltraPerf",
+  "version": "v1.0.0",
+  "developer": "user",
+  "description": "Máximo rendimiento: quita partículas, fondo, suelo, estelas, brillos y UI.",
+  "settings": {
+    "no-particles": { "type": "bool", "default": true, "name": "Sin partículas" },
+    "no-background": { "type": "bool", "default": true, "name": "Sin fondo" },
+    "no-ground": { "type": "bool", "default": true, "name": "Sin suelo" },
+    "no-trails": { "type": "bool", "default": true, "name": "Sin estelas" },
+    "no-glow": { "type": "bool", "default": true, "name": "Sin brillos de objetos" },
+    "no-ui": { "type": "bool", "default": true, "name": "Sin barra/porcentaje" }
+  }
+}
