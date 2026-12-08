@@ -9,8 +9,8 @@ using namespace geode::prelude;
 static bool opt(char const* k) { return Mod::get()->getSettingValue<bool>(k); }
 
 class $modify(UPPlayLayer, PlayLayer) {
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
         if (opt("no-background") && m_background) m_background->setVisible(false);
         if (opt("no-ground")) {
             if (m_groundLayer) m_groundLayer->setVisible(false);
@@ -44,7 +44,7 @@ class $modify(UPPlayer, PlayerObject) {
 };
 
 class $modify(UPObject, GameObject) {
-    void addGlow(gd::string frame) {
+    void addGlow(std::string frame) {
         if (opt("no-glow")) return;
         GameObject::addGlow(frame);
     }
