@@ -11,15 +11,15 @@ static bool opt(char const* k) { return Mod::get()->getSettingValue<bool>(k); }
 class $modify(UPPlayLayer, PlayLayer) {
     bool init(GJGameLevel* level, bool dontCreateObjects) {
         if (!PlayLayer::init(level, dontCreateObjects)) return false;
-        if (opt("no-background") && m_background) m_background->setVisible(false);
-        if (opt("no-ground")) {
-            if (m_groundLayer) m_groundLayer->setVisible(false);
-            if (m_groundLayer2) m_groundLayer2->setVisible(false);
-        }
+        auto hide = [this](char const* id) {
+            if (auto n = this->getChildByIDRecursive(id)) n->setVisible(false);
+        };
         if (opt("no-ui")) {
-            if (m_progressBar) m_progressBar->setVisible(false);
-            if (m_percentageLabel) m_percentageLabel->setVisible(false);
+            hide("progress-bar");
+            hide("percentage-label");
         }
+        if (opt("no-background")) hide("background");
+        if (opt("no-ground")) hide("ground-layer");
         return true;
     }
 };
